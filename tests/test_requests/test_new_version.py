@@ -27,7 +27,7 @@ def test_new_version_autoaccept(
     resp_request_submit = submit_request_on_record(creator.identity, record1_id, "new_version", expand=True)
     # is request accepted and closed?
     request = creator_client.get(
-        f"{urls['BASE_URL_REQUESTS']}{resp_request_submit['id']}",
+        f"{urls['BASE_URL_REQUESTS']}/{resp_request_submit['id']}",
     ).json
 
     assert request["status"] == "accepted"
@@ -115,7 +115,7 @@ def test_redirect_url(
     requests_model.Record.index.refresh()
     requests_model.Draft.index.refresh()
     request = creator_client.get(
-        f"{urls['BASE_URL_REQUESTS']}{original_request_id}?expand=true",
+        f"{urls['BASE_URL_REQUESTS']}/{original_request_id}?expand=true",
     ).json
 
     requests_model.Draft.index.refresh()
@@ -124,11 +124,11 @@ def test_redirect_url(
 
     creator_client.get(f"{urls['BASE_URL']}/{new_id}/draft")
     publish_request = submit_request_on_draft(creator.identity, new_id, "publish_new_version")
-    receiver_request = receiver_client.get(f"{urls['BASE_URL_REQUESTS']}{publish_request['id']}")
+    receiver_request = receiver_client.get(f"{urls['BASE_URL_REQUESTS']}/{publish_request['id']}")
     receiver_client.post(link2testclient(receiver_request.json["links"]["actions"]["accept"]))
 
     original_request = creator_client.get(
-        f"{urls['BASE_URL_REQUESTS']}{original_request_id}",
+        f"{urls['BASE_URL_REQUESTS']}/{original_request_id}",
     ).json
     assert original_request["topic"] == {"record": record1_id}
 
@@ -164,7 +164,7 @@ def test_publish(
         json={"metadata": {**record1["metadata"], "title": "edited"}},
     )
     publish_request = submit_request_on_draft(creator.identity, new_id, "publish_new_version")
-    receiver_request = receiver_client.get(f"{urls['BASE_URL_REQUESTS']}{publish_request['id']}")
+    receiver_request = receiver_client.get(f"{urls['BASE_URL_REQUESTS']}/{publish_request['id']}")
     receiver_client.post(link2testclient(receiver_request.json["links"]["actions"]["accept"]))
 
     # check it's published

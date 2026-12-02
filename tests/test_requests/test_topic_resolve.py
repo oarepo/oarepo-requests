@@ -40,7 +40,7 @@ def test_resolve_topic(
     )
     assert resp.status_code == 200
     assert resp.json["expanded"]["topic"]["id"] == record1_id
-    receiver_read = receiver_client.get(f"{urls['BASE_URL_REQUESTS']}{resp_request_submit['id']}")
+    receiver_read = receiver_client.get(f"{urls['BASE_URL_REQUESTS']}/{resp_request_submit['id']}")
     receiver_client.post(link2testclient(receiver_read.json["links"]["actions"]["accept"]))
     requests_model.Record.index.refresh()
 

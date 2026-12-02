@@ -85,7 +85,7 @@ def test_if_no_new_version_draft(
     resp_request_submit = submit_request_on_record(creator.identity, record_id, "new_version")
 
     request = creator_client.get(
-        f"{urls['BASE_URL_REQUESTS']}{resp_request_submit['id']}",
+        f"{urls['BASE_URL_REQUESTS']}/{resp_request_submit['id']}",
     ).json  # request is autoaccepted
     assert request["status"] == "accepted"
     record = creator_client.get(
@@ -98,7 +98,7 @@ def test_if_no_new_version_draft(
 
     resp_request_submit = submit_request_on_record(creator.identity, record2_id, "edit_published_record")
     request = creator_client.get(
-        f"{urls['BASE_URL_REQUESTS']}{resp_request_submit['id']}",
+        f"{urls['BASE_URL_REQUESTS']}/{resp_request_submit['id']}",
     ).json  # request is autoaccepted
     assert request["status"] == "accepted"
 
@@ -136,7 +136,7 @@ def test_if_no_edit_draft(
     assert "edit_published_record" in {r["type_id"] for r in requests}
     resp_request_submit = submit_request_on_record(creator.identity, id_, "edit_published_record")
     request = creator_client.get(
-        f"{urls['BASE_URL_REQUESTS']}{resp_request_submit['id']}",
+        f"{urls['BASE_URL_REQUESTS']}/{resp_request_submit['id']}",
     ).json  # request is autoaccepted
     assert request["status"] == "accepted"
     record = creator_client.get(
@@ -155,7 +155,7 @@ def test_if_no_edit_draft(
     resp_request_submit = submit_request_on_record(creator.identity, id2_, "new_version")
 
     request = creator_client.get(
-        f"{urls['BASE_URL_REQUESTS']}{resp_request_submit['id']}",
+        f"{urls['BASE_URL_REQUESTS']}/{resp_request_submit['id']}",
     ).json  # request is autoaccepted
     assert request["status"] == "accepted"
     record = creator_client.get(

@@ -26,10 +26,10 @@ def test_open_request_already_exists_error(
     draft = draft_factory(creator.identity)
     draft_id = draft["id"]
 
-    resp = creator_client.post(f"{urls['BASE_URL_REQUESTS']}record:{draft_id}/publish_draft")
+    resp = creator_client.post(f"{urls['BASE_URL_REQUESTS']}/record:{draft_id}/publish_draft")
     assert resp.status_code == 201
 
-    resp_duplicate = creator_client.post(f"{urls['BASE_URL_REQUESTS']}record:{draft_id}/publish_draft")
+    resp_duplicate = creator_client.post(f"{urls['BASE_URL_REQUESTS']}/record:{draft_id}/publish_draft")
     assert resp_duplicate.status_code == 400
     assert "already an open request" in resp_duplicate.json["message"]
     assert "Publish draft" in resp_duplicate.json["message"]
@@ -49,7 +49,7 @@ def test_unknown_request_type_error(
     draft = draft_factory(creator.identity)
     draft_id = draft["id"]
 
-    resp = creator_client.post(f"{urls['BASE_URL_REQUESTS']}record:{draft_id}/nonexistent_type")
+    resp = creator_client.post(f"{urls['BASE_URL_REQUESTS']}/record:{draft_id}/nonexistent_type")
     assert resp.status_code == 400
     assert "Unknown request type" in resp.json["message"]
 
@@ -68,7 +68,7 @@ def test_request_type_not_in_workflow_error(
     draft = draft_factory(creator.identity)
     draft_id = draft["id"]
 
-    resp = creator_client.post(f"{urls['BASE_URL_REQUESTS']}record:{draft_id}/conditional_recipient_rt")
+    resp = creator_client.post(f"{urls['BASE_URL_REQUESTS']}/record:{draft_id}/conditional_recipient_rt")
     assert resp.status_code == 400
     # error defined in workflows
     assert resp.json["message"] == RequestTypeNotInWorkflowError("conditional_recipient_rt", "default").description
@@ -95,13 +95,13 @@ def test_unresolved_requests_error_on_publish_accept(
     draft_id = draft["id"]
 
     # Create and submit publish_draft
-    publish_resp = creator_client.post(f"{urls['BASE_URL_REQUESTS']}record:{draft_id}/publish_draft")
+    publish_resp = creator_client.post(f"{urls['BASE_URL_REQUESTS']}/record:{draft_id}/publish_draft")
     assert publish_resp.status_code == 201
     submit_resp = creator_client.post(link2testclient(publish_resp.json["links"]["actions"]["submit"]))
     assert submit_resp.status_code == 200
 
     # Create and submit another_topic_updating (uses AnyUser requester, user2 receiver)
-    another_resp = creator_client.post(f"{urls['BASE_URL_REQUESTS']}record:{draft_id}/another_topic_updating")
+    another_resp = creator_client.post(f"{urls['BASE_URL_REQUESTS']}/record:{draft_id}/another_topic_updating")
     assert another_resp.status_code == 201
     submit_another = creator_client.post(link2testclient(another_resp.json["links"]["actions"]["submit"]))
     assert submit_another.status_code == 200
@@ -150,7 +150,7 @@ def test_version_already_exists_error_on_create(
     requests_model.Record.index.refresh()
     new_draft_id = resp.to_dict()["expanded"]["payload"]["created_topic"]["id"]["id"]
     resp = creator_client.post(
-        f"{urls['BASE_URL_REQUESTS']}record:{new_draft_id}/publish_new_version",
+        f"{urls['BASE_URL_REQUESTS']}/record:{new_draft_id}/publish_new_version",
         json={"payload": {"version": "1.0"}},
     )
     assert resp.status_code == 400
@@ -172,7 +172,7 @@ def test_create_request_failed_on_validation(
     draft_id = draft["id"]
 
     resp = creator_client.post(
-        f"{urls['BASE_URL_REQUESTS']}record:{draft_id}/publish_draft",
+        f"{urls['BASE_URL_REQUESTS']}/record:{draft_id}/publish_draft",
         json={"blabla": "lala"},
     )
     assert resp.status_code == 400
@@ -197,7 +197,7 @@ def test_receiver_not_referencable_error(
     draft = draft_factory(creator.identity, custom_workflow="with_approve")
     draft_id = draft["id"]
 
-    resp = creator_client.post(f"{urls['BASE_URL_REQUESTS']}record:{draft_id}/generic")
+    resp = creator_client.post(f"{urls['BASE_URL_REQUESTS']}/record:{draft_id}/generic")
     assert resp.status_code == 400
     assert (
         ReceiverNonReferencableError(

@@ -28,7 +28,7 @@ def test_edit_autoaccept(
     resp_request_submit = submit_request_on_record(creator.identity, id_, "edit_published_record")
     # is request accepted and closed?
     request = creator_client.get(
-        f"{urls['BASE_URL_REQUESTS']}{resp_request_submit['id']}",
+        f"{urls['BASE_URL_REQUESTS']}/{resp_request_submit['id']}",
     ).json
 
     assert request["status"] == "accepted"
@@ -73,7 +73,7 @@ def test_publish(
         json={"metadata": {**record1["metadata"], "title": "edited"}},
     )
     publish_request = submit_request_on_draft(creator.identity, id_, "publish_changed_metadata")
-    receiver_request = receiver_client.get(f"{urls['BASE_URL_REQUESTS']}{publish_request['id']}")
+    receiver_request = receiver_client.get(f"{urls['BASE_URL_REQUESTS']}/{publish_request['id']}")
     receiver_client.post(link2testclient(receiver_request.json["links"]["actions"]["accept"]))
 
     # check it's published

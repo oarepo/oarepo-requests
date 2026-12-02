@@ -676,7 +676,7 @@ WORKFLOWS = [
 
 @pytest.fixture
 def urls():
-    return {"BASE_URL": "/requests-test", "BASE_URL_REQUESTS": "/requests/"}
+    return {"BASE_URL": "/requests-test", "BASE_URL_REQUESTS": "/requests"}
 
 
 @pytest.fixture
