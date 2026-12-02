@@ -94,7 +94,3 @@ include = [
     "/oarepo_requests",
 ]
 
-[tool.uv.sources]
-oarepo-workflows = { path = "../../oarepo-workflows", editable = true }
-oarepo-rdm = { path = "../../oarepo-rdm", editable = true }
-
