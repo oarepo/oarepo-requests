@@ -9,16 +9,16 @@ authors = [
 requires-python = ">=3.14,<3.15"
 
 dependencies = [
-    "oarepo[rdm,tests]>=14.2.1b10.dev7,<15.0.0",
-    "oarepo-runtime>=8.0.0,<9.0.0",
-    "oarepo-model>=7.0.0,<8.0.0",
-    "oarepo-workflows>=9.0.0,<10.0.0",
-    "oarepo-ui>=14.0.0,<15.0.0",
+    "oarepo>=15.0.0b10.dev0,<16",
+    "oarepo-runtime>=9.0.0a1,<10.0.0",
+    "oarepo-model>=8.0.0a1,<9.0.0",
+    "oarepo-workflows>=10.0.0a1,<11.0.0",
+    "oarepo-ui>=15.0.0a2,<16.0.0",
 
     # invenio dependencies
-    "invenio-app-rdm>=14.0.0b10.dev5,<15.0.0",
+    "invenio-app-rdm>=15.0.0b10.dev0,<16.0.0",
     "invenio-search>=3.1.2,<4.0.0",
-    "invenio-search-ui>=4.0.0,<5.0.0",
+    "invenio-search-ui>=6.0.0,<7.0.0",
 ]
 
 [project.urls]
@@ -32,13 +32,10 @@ dev = [
 ]
 
 tests = [
-    "pytest-invenio>=4.0.0,<5.0.0",
-    "pytest-oarepo>=7.0.0,<8.0.0",
-    "oarepo-rdm>=10.0.0,<11.0.0",
+    "oarepo[tests]>=15.0.0b10.dev0,<16",
+    "pytest-oarepo>=8.0.0a1,<9.0.0",
+    "oarepo-rdm>=11.0.0a1,<12.0.0",
     "deepdiff",
-]
-oarepo14 = [
-    "oarepo[rdm,tests]>=14.2.1b10.dev7,<15.0.0",
 ]
 
 [project.entry-points."invenio_base.apps"]
@@ -96,4 +93,8 @@ build-backend = "hatchling.build"
 include = [
     "/oarepo_requests",
 ]
+
+[tool.uv.sources]
+oarepo-workflows = { path = "../../oarepo-workflows", editable = true }
+oarepo-rdm = { path = "../../oarepo-rdm", editable = true }
 

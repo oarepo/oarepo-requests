@@ -62,7 +62,7 @@ def test_delete(
     )
     record = receiver_client.get(f"{urls['BASE_URL']}/{record2_id}?expand=true")
     receiver_client.post(link2testclient(record.json["expanded"]["requests"][0]["links"]["actions"]["decline"]))
-    declined_request = creator_client.get(f"{urls['BASE_URL_REQUESTS']}{resp_request_submit['id']}")
+    declined_request = creator_client.get(f"{urls['BASE_URL_REQUESTS']}/{resp_request_submit['id']}")
     assert declined_request.json["status"] == "declined"
 
     resp_request_submit = submit_request_on_record(
@@ -76,7 +76,7 @@ def test_delete(
     creator_client.post(
         link2testclient(record.json["expanded"]["requests"][0]["links"]["actions"]["cancel"]),
     )
-    canceled_request = creator_client.get(f"{urls['BASE_URL_REQUESTS']}{resp_request_submit['id']}")
+    canceled_request = creator_client.get(f"{urls['BASE_URL_REQUESTS']}/{resp_request_submit['id']}")
     assert canceled_request.json["status"] == "cancelled"
 
 
