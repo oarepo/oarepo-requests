@@ -33,11 +33,11 @@ class UserNotificationProxy(ServiceResultProxy):
         """Resolve the User from the proxy's reference dict, or system_identity."""
         user_id = self._parse_ref_dict_id()
         if user_id == system_user_id:  # system_user_id is a string: "system"
-            return self.system_record()
+            return self.system_record()  # ty: ignore[invalid-argument-type]
         try:
             return super()._resolve()
         except PermissionDeniedError:
-            return self.ghost_record({"id": user_id})
+            return self.ghost_record({"id": user_id})  # ty: ignore[invalid-argument-type]
 
 
 class MultipleEntitiesNotificationProxy(EntityProxy):

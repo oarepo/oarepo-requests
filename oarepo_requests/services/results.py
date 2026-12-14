@@ -100,6 +100,6 @@ def serialize_request_types(
     """
     schema = current_requests_service.request_type_schema
     return [
-        schema.dump(request_type, context={"record": record, "identity": identity})
+        schema.dump(request_type, context={"record": record, "identity": identity})  # ty: ignore[invalid-argument-type]
         for request_type in request_types.values()
     ]
