@@ -1,6 +1,6 @@
 [project]
 name = "oarepo-requests"
-version = "11.0.1"
+version = "11.0.2"
 description = "Extra requests for InvenioRDM ecosystem"
 readme = "README.md"
 authors = [
