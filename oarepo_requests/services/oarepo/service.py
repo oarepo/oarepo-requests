@@ -41,6 +41,27 @@ if TYPE_CHECKING:
     )
 
 
+def drop_undeclared_user_access_request_payload(request_type: RequestType, data: dict[str, Any]) -> dict[str, Any]:
+    """Drop the payload fields a user access request does not declare.
+
+    WORKAROUND, remove once fixed in upstream invenio-rdm-records: its
+    ``AccessService.create_user_access_request`` puts everything ``RequestAccessSchema``
+    loads into the payload, including the guest-only fields of the access request form
+    (``email``, ``full_name``, ``consent_to_share_personal_data``), while
+    ``UserAccessRequest.payload_schema`` declares only ``permission`` and ``message``.
+    Upstream ``RequestsService.create`` loads with ``raise_errors=False`` and drops them
+    silently; the strict load in ``OARepoRequestsService.create`` would reject every
+    access request of a logged-in user with "Unknown field".
+    """
+    if request_type.type_id != "user-access-request" or not request_type.payload_schema:
+        return data
+    payload = data.get("payload") or {}
+    return {
+        **data,
+        "payload": {k: v for k, v in payload.items() if k in request_type.payload_schema},
+    }
+
+
 class OARepoRequestsService(RequestsService):
     """OARepo extension to invenio-requests service."""
 
@@ -100,6 +121,7 @@ class OARepoRequestsService(RequestsService):
         data = data or {}
         if "payload" not in data and request_type.payload_schema:
             data["payload"] = {}
+        data = drop_undeclared_user_access_request_payload(request_type, data)
         schema = self._wrap_schema(request_type.marshmallow_schema())
         data, _ = schema.load(
             data,
